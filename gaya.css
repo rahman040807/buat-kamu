@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(rgba(131, 24, 67, 0.7), rgba(190, 18, 60, 0.6)), 
+                url('https://images.unsplash.com/photo-1515443731466-56765579c617?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hujan-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tetes-hujan {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    animation: turun 1s linear infinite;
+}
+
+@keyframes turun {
+    0% { transform: translateY(-20px); opacity: 0; }
+    100% { transform: translateY(100vh); opacity: 1; }
+}
+
+.tombol-musik {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 99;
+}
+
+.tombol-musik button {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tombol-musik button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.wadah-utama {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.judul-utama {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 2rem;
+}
+
+.kotak-romantis {
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.tersembunyi {
+    display: none;
+}
+
+.sub-judul {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.tombol-tetap {
+    background: #BE123C;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    /* KUNCI AGAR TIDAK KABUR/GERAK */
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+}
+
+.tombol-tetap:hover {
+    background: #831843;
+}
+
+.tombol-tetap:active {
+    transform: scale(0.98) !important; /* Sedikit efek tekan aja, ga pindah tempat */
+}
+
+.tengah {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tebak-kata {
+    text-align: center;
+    font-size: 1.5rem;
+    font-family: 'Dancing Script', cursive;
+    margin-bottom: 1rem;
+}
+
+.input-biasa {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    outline: none;
+}
+
+.input-biasa::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.teks-pesan {
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.teks-tengah {
+    text-align: center;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.ikon-besar {
+    gap: 1.5rem;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+#gembokIcon {
+    color: #BE123C;
+}
+
+#kunciIcon {
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#kunciIcon:hover {
+    transform: scale(1.1);
+}
+
+.bar-latar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.bar-isi {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #BE123C, #831843);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.teks-persen {
+    text-align: center;
+    font-size: 2rem;
+    font-family: 'Dancing Script', cursive;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.pilihan-hati {
+    gap: 2rem;
+    font-size: 2.5rem;
+}
+
+.pilihan-hati span {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pilihan-hati span:hover {
+    transform: scale(1.2);
+    color: #BE123C;
+}
+
+.teks-besar {
+    font-size: 1.5rem !important;
+    font-family: 'Dancing Script', cursive;
+}
+
+.judul-akhir {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.galeri-foto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.galeri-foto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: 0.3s;
+}
+
+.galeri-foto img:hover {
+    transform: scale(1.03);
+}
+
+.teks-akhir {
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.tanda-tangan {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #BE123C;
+}
+
+.hati-terbang {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: naikHati 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes naikHati {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}

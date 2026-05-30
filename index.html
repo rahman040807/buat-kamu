@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Kamu, Orang Spesialku ❤️</title>
+    <link rel="stylesheet" href="gaya.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Efek Hujan -->
+    <div id="hujanContainer" class="hujan-container"></div>
+
+    <!-- Musik -->
+    <div class="tombol-musik">
+        <button id="tombolMusik">
+            <i class="fa fa-music"></i>
+        </button>
+        <audio id="musikCinta" preload="none">
+            <source src="https://files.catbox.moe/j3nomr.mp4" type="audio/mpeg">
+        
+    </div>
+
+    <div class="wadah-utama">
+        <h1 class="judul-utama">Hanya Untuk Kamu ❤️</h1>
+
+        <!-- Bagian Awal: Pertanyaan -->
+        <div id="bagianAwal" class="kotak-romantis">
+            <h2 class="sub-judul">Kamu sayang banget nggak sama aku?</h2>
+            <div class="tengah">
+                <button class="tombol-tetap" onclick="jawabIya()">Sayang bangettt! ❤️</button>
+            </div>
+            <p id="pesanAwal" class="teks-pesan"></p>
+        </div>
+
+        <!-- Bagian 1: Tebak Kata -->
+        <div id="bagian1" class="kotak-romantis tersembunyi">
+            <h2 class="sub-judul">Lanjutin kalimat ini ya... 🤭</h2>
+            <p class="tebak-kata">Aku sayang ............</p>
+            <input type="text" id="jawabanKata" placeholder="Isi jawaban di sini..." class="input-biasa">
+            <div class="tengah">
+                <button class="tombol-tetap" onclick="cekKata()">Cek Jawaban</button>
+            </div>
+            <p id="pesanKata" class="teks-pesan"></p>
+        </div>
+
+        <!-- Bagian 2: Tebak Tanggal -->
+        <div id="bagian2" class="kotak-romantis tersembunyi">
+            <h2 class="sub-judul">Coba ingat tanggal kita jadian 📅</h2>
+            <p class="teks-tengah">Tulis format: HariBulanTahun (Contoh: 140225 untuk 14 Februari 2025)</p>
+            <input type="number" id="jawabanTanggal" placeholder="Contoh: 1402" class="input-biasa">
+            <div class="tengah">
+                <button class="tombol-tetap" onclick="cekTanggal()">Cek Ingatan Kamu</button>
+            </div>
+            <p id="pesanTanggal" class="teks-pesan"></p>
+        </div>
+
+        <!-- Bagian 3: Kunci Gembok -->
+        <div id="bagian3" class="kotak-romantis tersembunyi">
+            <h2 class="sub-judul">Buka gembok hati ini ya 🔐</h2>
+            <div class="tengah ikon-besar">
+                <i id="gembokIcon" class="fa fa-lock"></i>
+                <i id="kunciIcon" class="fa fa-key" onclick="bukaGembok()"></i>
+            </div>
+            <p id="pesanGembok" class="teks-pesan"></p>
+        </div>
+
+        <!-- Bagian 4: Persen Cinta -->
+        <div id="bagian4" class="kotak-romantis tersembunyi">
+            <h2 class="sub-judul">Seberapa besar cintaku ke kamu? 💯</h2>
+            <div class="bar-latar">
+                <div id="barCinta" class="bar-isi"></div>
+            </div>
+            <p id="persenTeks" class="teks-persen">0%</p>
+            <div class="tengah">
+                <button class="tombol-tetap" onclick="tambahCinta()">Tambah Cinta ❤️</button>
+            </div>
+        </div>
+
+        <!-- Bagian 5: Pilih Hati -->
+        <div id="bagian5" class="kotak-romantis tersembunyi">
+            <h2 class="sub-judul">Pilih satu hati di bawah ini ya... 🫵</h2>
+            <div class="tengah pilihan-hati">
+                <span onclick="pilihHati(1)">🤍</span>
+                <span onclick="pilihHati(2)">🤍</span>
+                <span onclick="pilihHati(3)">🤍</span>
+            </div>
+            <p id="pesanHati" class="teks-pesan teks-besar"></p>
+        </div>
+
+        <!-- Bagian 6: Foto & Pesan Akhir -->
+        <div id="bagian6" class="kotak-romantis tersembunyi">
+            <h2 class="judul-akhir">Kisah Kita Berdua 📸</h2>
+            <div class="galeri-foto">
+                <img src="https://i.ibb.co.com/G3t8wV4t/IMG-20260503-WA0073-1.jpg" alt="Kita berdua">
+                <img src="https://i.ibb.co.com/fzyfnXb8/IMG-20251015-WA0008.jpg" alt="Momen manis">
+                <img src="https://i.ibb.co.com/rKHcyKwY/IMG-20260523-082926-548.webp" alt="Tawa kita">
+                <img src="https://i.ibb.co.com/rfc9hYgm/IMG-20260523-082806-682.webp" alt="Cinta kita">
+            </div>
+            <div class="teks-akhir">
+                <p>"Di antara jutaan manusia di dunia ini, aku bersyukur banget bisa ketemu sama kamu.<br>
+                Setiap tetes hujan yang turun, bawa doaku biar kita selalu sama-sama, sampai tua nanti.<br>
+                Kamu bukan cuma pacar, tapi rumah tempat aku pulang.<br>
+                Aku sayang banget sama kamu, lebih dari kata-kata yang bisa diungkapkan."</p>
+                <p class="tanda-tangan">Selamanya milikmu ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
